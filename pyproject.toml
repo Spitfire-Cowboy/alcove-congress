@@ -6,7 +6,7 @@ readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
 authors = [
-    {name = "John Malone", email = "john.malone@gmail.com"},
+    {name = "Spitfire Cowboy"},
 ]
 keywords = ["alcove", "congress", "govinfo", "retrieval", "search"]
 classifiers = [
@@ -27,7 +27,7 @@ dev = ["pytest>=8.3"]
 alcove-congress = "alcove_congress.cli:main"
 
 [project.urls]
-Repository = "https://github.com/Spitfire-Cowboy/alcove"
+Repository = "https://github.com/Spitfire-Cowboy/alcove-congress"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/alcove_congress"]
@@ -38,3 +38,4 @@ build-backend = "hatchling.build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src", "../../.."]
