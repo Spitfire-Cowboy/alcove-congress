@@ -1,0 +1,40 @@
+[project]
+name = "alcove-congress"
+version = "0.1.0"
+description = "Public GovInfo Congress loaders for Alcove retrieval indexes."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "John Malone", email = "john.malone@gmail.com"},
+]
+keywords = ["alcove", "congress", "govinfo", "retrieval", "search"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Indexing",
+]
+dependencies = [
+    "alcove-search>=0.3.0",
+    "defusedxml>=0.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+alcove-congress = "alcove_congress.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Spitfire-Cowboy/alcove"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alcove_congress"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
