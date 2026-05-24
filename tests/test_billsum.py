@@ -216,6 +216,13 @@ def test_billsum_helper_branches():
     assert congress._load_indexing_dependencies()[0].__name__ == "get_embedder"
 
 
+def test_index_billsum_records_without_alcove_dependency_raises_helpful_error():
+    with pytest.raises(ModuleNotFoundError, match="alcove-search is required for indexing"):
+        index_billsum_records([
+            {"id": "x", "document": "doc", "metadata": {"collection": "c"}},
+        ])
+
+
 def test_index_billsum_records_empty_returns_zero():
     assert index_billsum_records([]) == 0
 

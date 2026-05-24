@@ -12,6 +12,8 @@ from pathlib import Path
 
 from defusedxml import ElementTree as ET
 
+from ._indexing import load_indexing_dependencies
+
 CONGRESS_SUMMARIES_COLLECTION = "congress_summaries"
 GOVINFO_SUMMARY_DETAILS_URL = "https://www.govinfo.gov/app/details/BILLSUM-{congress}{bill_type}{bill_number}"
 SUMMARY_ID_RE = re.compile(
@@ -306,10 +308,7 @@ def _extract_summary_version(summary: ET.Element, *, fallback_index: int) -> str
 
 
 def _load_indexing_dependencies():
-    from alcove.index.backend import get_backend
-    from alcove.index.embedder import get_embedder
-
-    return get_embedder, get_backend
+    return load_indexing_dependencies()
 
 
 def _find_all(root: ET.Element, name: str) -> list[ET.Element]:

@@ -345,6 +345,13 @@ def test_ingest_billstatus_writes_normalized_jsonl(tmp_path, monkeypatch):
     assert payload["metadata"]["collection"] == "public_billstatus"
 
 
+def test_index_billstatus_records_without_alcove_dependency_raises_helpful_error():
+    with pytest.raises(ModuleNotFoundError, match="alcove-search is required for indexing"):
+        index_billstatus_records([
+            {"id": "x", "document": "doc", "metadata": {"collection": "c"}},
+        ])
+
+
 def test_status_derivation_branches():
     from alcove_congress import billstatus as congress_billstatus
 

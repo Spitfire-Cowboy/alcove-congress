@@ -13,6 +13,8 @@ from pathlib import Path
 
 from defusedxml import ElementTree as ET
 
+from ._indexing import load_indexing_dependencies
+
 CONGRESS_BILLSTATUS_COLLECTION = "congress_billstatus"
 GOVINFO_BILLSTATUS_SITEMAP = (
     "https://www.govinfo.gov/sitemap/bulkdata/BILLSTATUS/{congress}{bill_type}/sitemap.xml"
@@ -356,10 +358,7 @@ def _apply_collection_name(records: Iterable[dict], *, collection_name: str) -> 
 
 
 def _load_indexing_dependencies():
-    from alcove.index.backend import get_backend
-    from alcove.index.embedder import get_embedder
-
-    return get_embedder, get_backend
+    return load_indexing_dependencies()
 
 
 def _find_all(root: ET.Element | None, name: str) -> list[ET.Element]:
